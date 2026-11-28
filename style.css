@@ -1289,7 +1289,7 @@
 
         /* Paper only: contact details under the name (the contact section is left out), a work
            summary instead of the personal paragraphs, and one line per project. */
-        .print-contact, .print-head, .print-summary, .project-short {
+        .print-contact, .print-role, .print-head, .print-summary, .project-short {
             display: none;
         }
 
@@ -1645,9 +1645,8 @@
             .term-body br { display: none; }
 
             .name { margin: 0; font-size: 1.7rem; }
-            .role { display: block; margin: 0; }
-            .role-sub { display: inline; }
-            .role-sub::before { content: ", "; }
+            .role { display: none; }
+            .print-role { display: block; margin: 0; }
             .print-contact { display: block; margin: 2px 0 8px; font-size: 0.92rem; }
             .print-summary { display: block; margin: 0 0 5px; }
             #about .lede, #about .copy, .project-desc { display: none !important; }
