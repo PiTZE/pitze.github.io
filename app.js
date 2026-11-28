@@ -1,4 +1,13 @@
         (function () {
+            // A closed <details> prints as a bare heading: open every job for paper, then
+            // put the page back as it was.
+            let closed = [];
+            window.addEventListener("beforeprint", () => {
+                closed = Array.from(document.querySelectorAll("details:not([open])"));
+                closed.forEach((d) => { d.open = true; });
+            });
+            window.addEventListener("afterprint", () => closed.forEach((d) => { d.open = false; }));
+
             const THEMES = {
                 "modus-vivendi": {
                     label: "OPERANDI",

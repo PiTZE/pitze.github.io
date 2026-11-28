@@ -1287,9 +1287,8 @@
             cursor: pointer;
         }
 
-        /* Screen readers and the 3D room never see this; it exists only on paper, where
-           the live site's address is the one thing a printout cannot carry on its own. */
-        .print-url {
+        /* Paper only: contact details sit under the name, and the contact section is left out. */
+        .print-contact {
             display: none;
         }
 
@@ -1583,49 +1582,91 @@
         body.room-active .about-langs .lang-wrap { display: inline; }
         body.room-active .about-langs .lang-wrap span:not(:last-child)::after { content: ","; }
 
+        @page { margin: 12mm 14mm; }
+
+        /* The printed CV: black on white, flowing text, no window chrome. A4 is narrow
+           enough to match the phone breakpoints, so what those change is set back here. */
         @media print {
-            .sidebar, .mobile-bar, .social-links, .term-bar, .header-cube, .theme-toggle, #room-layer, #room-rotate, .room-enter-wrap, .section-kicker::after {
+            :root, [data-theme] {
+                --bg: #fff;
+                --fg: #000;
+                --fg-dim: #333;
+                --fg-muted: #444;
+                --border: #999;
+                --border-soft: #bbb;
+                --border-faint: #bbb;
+                --fill: transparent;
+            }
+            .sidebar, .mobile-bar, .skip-link, .social-links, .term-bar, .header-cube, .theme-toggle, #room-layer, #room-rotate, .room-enter-wrap, .section-kicker::after, #about .section-kicker, #contact {
                 display: none !important;
             }
+            html { font-size: 9.5pt; }
             html, body {
                 background: #fff;
-                color: #111;
+                color: #000;
                 overflow: visible;
-            }
-            .app {
-                display: block;
                 height: auto;
-                max-height: none;
-                overflow: visible;
+                font-size: 9.5pt;
+                line-height: 1.4;
             }
-            .print-url {
-                display: block;
-                margin: 0 0 16px;
-                font-size: 0.86rem;
-                letter-spacing: 0.02em;
-            }
-            .print-url a {
-                color: #111;
-                text-decoration: none;
-            }
-            .terminal {
-                display: block;
-                width: auto;
-                margin: 0;
+            /* !important: a dragged or zoomed window carries its own position and size. */
+            .app, .terminal, .term-body {
+                display: block !important;
+                position: static !important;
+                transform: none !important;
+                width: auto !important;
+                height: auto !important;
+                max-height: none !important;
+                min-height: 0 !important;
+                overflow: visible !important;
+                margin: 0 !important;
+                padding: 0 !important;
                 border: 0;
                 box-shadow: none;
                 background: #fff;
-                min-height: 0;
             }
-            .term-body { overflow: visible; padding: 0; height: auto; }
-            .content-section { display: block !important; animation: none; page-break-inside: avoid; margin-bottom: 24px; }
-            a, .muted, .role, .dates, .loc, .job-org, .section-kicker, .gap-note { color: #111; }
-            .job, .project, .edu, .tags li, .gap-note { border-color: #111; }
-            .job-body { display: block !important; }
-            details.job > summary { list-style: none; }
-            details.job > summary::after { content: none; }
-            details.job > .job-body {
-                display: block !important;
-                border-top: 1px solid #111;
+            a { color: #000; text-decoration: none; }
+            .content-section { display: block !important; animation: none; margin: 0 0 12px; }
+            .section-kicker {
+                margin: 0 0 6px;
+                font-size: 1rem;
+                font-weight: 700;
+                color: #000;
+                border-bottom: 1px solid #999;
+                break-after: avoid;
             }
+
+            .name { margin: 0; font-size: 1.7rem; }
+            .role { display: block; margin: 0; }
+            .role-sub { display: inline; }
+            .role-sub::before { content: ", "; }
+            .print-contact { display: block; margin: 2px 0 8px; font-size: 0.92rem; }
+            .lede, .copy, .muted, .job-body li, .project-desc, .gap-note { max-width: none !important; }
+            .lede, .copy, .muted { margin: 0 0 5px; }
+            .about-langs { display: block; }
+            .about-langs .about-langs-label::after { content: " "; }
+            .about-langs .lang-wrap { display: inline; }
+            .about-langs .lang-wrap span:not(:last-child)::after { content: ","; }
+
+            /* Skills read as one line per group, not as boxes. */
+            .skill-grid { display: block; }
+            .skill-group { display: grid; grid-template-columns: 13em 1fr; break-inside: avoid; }
+            .skill-group h3 { margin: 0; padding: 0; border: 0; font-size: 0.9rem; }
+            .tags { display: block; }
+            .tags li { display: inline; border: 0; padding: 0; font-size: 1em; }
+            .tags li:not(:last-child)::after { content: ","; }
+
+            .job, .project, .edu { border: 0; padding: 0; margin: 0 0 9px; }
+            .job summary { display: block; padding: 0; break-inside: avoid; break-after: avoid; }
+            .job summary::after { content: none !important; }
+            .job-org { display: block; }
+            .job-body { padding: 2px 0 0; border: 0; }
+            .job-body ul { margin: 2px 0 0; }
+            .job-body li { margin-bottom: 3px; break-inside: avoid; }
+            .gap-note { border: 0; padding: 0; margin: 0 0 9px; font-style: italic; }
+            .project, .edu { break-inside: avoid; }
+            .project-title { margin: 0; flex-direction: row; justify-content: space-between; align-items: baseline; }
+            .edu h3 { margin: 0; font-size: 1em; }
+            .edu-meta { flex-direction: row; flex-wrap: wrap; gap: 0 6px; margin: 0; }
+            .edu-meta span:not(:last-child)::after { content: " ·"; }
         }
