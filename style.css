@@ -1601,14 +1601,14 @@
             .sidebar, .mobile-bar, .skip-link, .social-links, .term-bar, .header-cube, .theme-toggle, #room-layer, #room-rotate, .room-enter-wrap, .section-kicker::after, #contact, .no-print {
                 display: none !important;
             }
-            html { font-size: 9pt; }
+            html { font-size: 8.9pt; }
             html, body {
                 background: #fff;
                 color: #000;
                 overflow: visible;
                 height: auto;
-                font-size: 9pt;
-                line-height: 1.34;
+                font-size: 8.9pt;
+                line-height: 1.33;
             }
             /* !important: a dragged or zoomed window carries its own position and size. */
             .app, .terminal, .term-body {
@@ -1627,7 +1627,7 @@
                 background: #fff;
             }
             a { color: #000; text-decoration: none; }
-            .content-section { display: block !important; animation: none; margin: 0 0 9px; }
+            .content-section { display: block !important; animation: none; margin: 0 0 7px; }
             .section-kicker { display: none; }
             .print-head {
                 display: block;
@@ -1667,8 +1667,19 @@
             .tags { display: inline; }
             .tags li { display: inline; border: 0; padding: 0; font-size: 1em; }
             .tags li:not(:last-child)::after { content: ","; }
+            .tags li.print-last::after { content: none; }
+            /* On paper WISP, the agent work, leads the projects. */
+            #projects.content-section { display: flex !important; flex-direction: column; }
+            #projects .print-head { order: -2; }
+            #projects a[href$="wisp-harness"] { order: -1; }
+            /* Name, link and line run on together: five projects, one paragraph each. */
+            #projects .project { margin: 0 0 3px; }
+            #projects .project-title, #projects .project-short { display: inline; }
+            #projects .project-title::after { content: " | "; }
+            /* A hyphenated word split over two lines extracts as one word. */
+            .nowrap { white-space: nowrap; }
 
-            .job, .project, .edu { border: 0; padding: 0; margin: 0 0 6px; }
+            .job, .project, .edu { border: 0; padding: 0; margin: 0 0 5px; }
             .job summary { display: block; padding: 0; break-inside: avoid; break-after: avoid; }
             .job summary::after { content: none !important; }
             .job-org { display: block; }

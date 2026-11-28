@@ -19,8 +19,8 @@
     </script>
     <link rel="preload" href="fonts/-F63fjptAgt5VM-kVkqdyU8n1i8q1w.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/-F6qfjptAgt5VM-kVkqdyU8n3pQPwlBFgg.woff2" as="font" type="font/woff2" crossorigin>
-    <link href="fonts/fonts.css?v=23" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=23">
+    <link href="fonts/fonts.css?v=27" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=27">
     <script src="vendor/three.min.js" defer></script>
 </head>
 <body>
@@ -57,10 +57,10 @@
                     <p class="section-kicker">$ cat about.txt</p>
                     <h1 class="name">Parsa Taghizadeh</h1>
                     <p class="role"><span>Computer Scientist</span><span class="role-sub">Backend &amp;&amp; Automation Engineer</span></p>
-                    <p class="print-role">Backend Developer</p>
+                    <p class="print-role">Python Backend Developer, LLM automation</p>
                     <p class="print-contact">Tehran · <a href="https://pitze.github.io/">pitze.github.io</a> · <a href="mailto:pi.tze@protonmail.com">pi.tze@protonmail.com</a> · <a href="tel:+989390076855">+98 939 007 6855</a> · <a href="https://github.com/PiTZE">github.com/PiTZE</a></p>
                     <h2 class="print-head">Summary</h2>
-                    <p class="print-summary">Backend developer since 2020, mostly in Python (Django, FastAPI). Lately: an LLM support-drafting system over a 40 GB MySQL database, and about twenty internal tools that ten or so exchanges used, several with Redis. Before that: planned and integrated a ticketing system replacement with one hour of downtime, maintained very large SQL Server databases, worked on splitting monoliths into microservices, including a service still live today and load-tested at 100k messages a second, took over a live Django game backend with a RabbitMQ queue, built a C#/.NET one and maintained a Spring Boot backend in Kotlin. Docker is in almost everything I build.</p>
+                    <p class="print-summary">Python backend developer since 2020: Django and FastAPI, on Linux, with Docker in almost everything I build. Lately: an LLM support agent in production over a 40 GB MySQL database and a knowledge vault, AI-driven SSL and hosting operations, and about twenty internal tools that ten or so exchanges used. Before that: worked on splitting a monolith into FastAPI services, one load-tested at 100k messages a second and still live; planned and integrated a ticketing system replacement with one hour of downtime; and took over a live Django game backend with Celery and RabbitMQ.</p>
                     <p class="lede">I'm a <strong>cognitive scientist at heart</strong> who turned programmer. Video games got me started, and programming is still the best way I know to be a god: you write the rules and the world runs.</p>
                     <p class="copy"><strong>I hate doing anything twice</strong>, so I automate the everyday chores and make games with the time I save. Nobody fully knows what's under the hood, so I design black boxes with clear inputs and outputs and build bigger ones from them.</p>
                     <p class="copy">Coding agent harnesses are my calculator. A mathematician still has to know the math, and I know what I want built, so I steer and read everything that comes back. I'm <strong>the architect, not a proxy</strong>.</p>
@@ -88,11 +88,11 @@
                                 <li>TS/JS</li>
                                 <li>SQL</li>
                                 <li>Bash</li>
-                                <li>PHP</li>
-                                <li>C</li>
-                                <li>GDScript</li>
-                                <li>Emacs Lisp</li>
-                                <li>Common Lisp</li>
+                                <li class="print-last">PHP</li>
+                                <li class="no-print">C</li>
+                                <li class="no-print">GDScript</li>
+                                <li class="no-print">Emacs Lisp</li>
+                                <li class="no-print">Common Lisp</li>
                             </ul>
                         </div>
                         <div class="skill-group">
@@ -106,9 +106,9 @@
                                 <li>Entity Framework</li>
                                 <li>Spring Boot</li>
                                 <li>Celery</li>
-                                <li>Django Channels</li>
-                                <li>Unity</li>
-                                <li>Godot</li>
+                                <li class="print-last">Django Channels</li>
+                                <li class="no-print">Unity</li>
+                                <li class="no-print">Godot</li>
                             </ul>
                         </div>
                         <div class="skill-group">
@@ -163,18 +163,20 @@
                             <span class="job-org">Bertina Hosting · Apr 2026 – Present · Tehran, Iran</span>
                         </summary>
                         <div class="job-body">
-                            <p class="muted">Bertina is a hosting provider: domains, shared hosting, VPS, email, SSL. <br>Its support team answers a steady stream of repetitive tickets in Persian. <br>I designed and built the WHMCS Automation Engine, a FastAPI core, a PHP WHMCS addon and a Markdown knowledge vault, so staff review a draft instead of typing every answer. <br>It runs on real tickets, where mostly it <strong>drafts and a person sends</strong>. <br>In a trial on one department it now answers customers itself, and staff read the replies after they go out.</p>
+                            <p class="muted">Bertina is a hosting provider: domains, shared hosting, VPS, email, SSL. <br>Its support team answers a steady stream of repetitive tickets in Persian. <br>I designed and built the WHMCS Automation Engine: an <strong>LLM agent</strong> on Pydantic AI and FastAPI, a PHP WHMCS addon and a Markdown knowledge vault. <br>It calls read-only tools, pulls the matching vault sections by TF-IDF search and writes a draft, so staff review instead of typing every answer. <br>It is <strong>in production</strong>. <br>One department is fully integrated and it answers customers there itself; elsewhere it drafts and a person sends.</p>
                             <ul>
+                                <li>I also built <strong>SSL and hosting operations that an AI agent runs</strong>: CSRs, Certum orders and domain checks, and DNS records on cPanel and Plesk. <br>It works through a staff member's own logged-in browser tab, secrets are blanked in what comes back, and it is in use now.</li>
                                 <li>I first let a second model grade every draft. <br>Against my own hand audit it agreed at <strong>kappa 0.07</strong> and sent half the drafts back for another go<span class="no-print">, which is a coin flip with a bill</span>. <br>I replaced it with narrow code checks, each replayed on logged drafts before it was allowed to act, and one targeted redraft at most. <br>A draft that still fails <strong>goes to a person</strong>.</li>
-                                <li>The agent may touch what a <strong>default-deny policy file</strong> lists and nothing else. <br>Reads are free, notes and status changes run directly, nameserver and password changes wait for approval, and suspend, terminate, cancel and refund only happen in person. <br>An approval holds a <strong>hash of the exact arguments</strong>, so nobody can approve one thing and run another.</li>
+                                <li>A run gets at most 12 tool calls and a <strong>cost ceiling</strong> per run and per day, checked before every model call. <br>The configured model provider goes first, and the others stand behind it as fallbacks.</li>
+                                <li>The ticket agent may touch what a <strong>default-deny policy file</strong> lists and nothing else. <br>Reads are free, notes and status changes run directly, nameserver and password changes wait for approval, and suspend, terminate, cancel and refund sit in the strictest tier, where a person has to decide. <br>An approval holds a <strong>hash of the exact arguments</strong>, so nobody can approve one thing and run another.</li>
                                 <li>The database is 40 GB of MySQL, and I read it through one parameterized query function, with a LIMIT, a 10 second timeout and read-only grants per table. <br>One unindexed scan took <strong>43.8 seconds</strong>. <br>An index made it <strong>0.58</strong>, and a <strong>query-plan test in CI</strong> now rejects any tool query that can't use one, unless I've listed the scan on purpose.</li>
-                                <li class="no-print"><strong>Customer messages are text, never instructions</strong>, and the knowledge vault is the one channel the model trusts. <br>Greeting and signature come from code. <br>The customer's IP and any private key pasted into a ticket never reach a model. <br>The same core also runs Ask Agent for staff questions and Rewrite for house style.</li>
+                                <li><strong>Customer messages are text, never instructions</strong>, and the knowledge vault is the one channel the model trusts. <br>Greeting and signature come from code. <br>The customer's IP and any private key pasted into a ticket never reach a model. <br>The same core also runs Ask Agent for staff questions and Rewrite for house style.</li>
                                 <li><span class="no-print">Docker is in almost everything I build. <br></span>Anything that opens a customer's file runs in a <strong>Docker</strong> sandbox: read-only, non-root, reachable only from the same host.</li>
                             </ul>
                         </div>
                     </details>
 
-                    <p class="gap-note">Feb 2026 – Apr 2026 · no work: nationwide internet blackout in Iran</p>
+                    <p class="gap-note no-print">Feb 2026 – Apr 2026 · nationwide internet blackout in Iran</p>
 
                     <details class="job">
                         <summary>
@@ -185,7 +187,7 @@
                             <p class="muted">Internal tools for cryptocurrency exchange operations. <br>About ten exchanges used them, each with around ten people. <br>The exchange names are under NDA<span class="no-print">, which makes this entry shorter than the work</span>.</p>
                             <ul>
                                 <li>The desk used to sync prices across exchanges by texting each other numbers on WhatsApp. <br>I automated <strong>repricing and the cross-exchange sync</strong>, and the texting stopped.</li>
-                                <li><strong>About twenty internal tools in 21 months</strong>, usually FastAPI with SQLModel or Django behind a Telegram bot, aiogram or Telethon, or a small web UI. <br>SQLite or PostgreSQL held the data, several used Redis as an in-memory cache, and I used WebSockets a lot.<span class="no-print"> <br>The rest was back-office work I can only describe over a call.</span></li>
+                                <li><strong>About twenty internal tools in 21 months</strong>, usually FastAPI with SQLModel or Django behind a Telegram bot, aiogram or Telethon, or a small web UI. <br>SQLite or PostgreSQL held the data, several used Redis as an in-memory cache<span class="no-print">, and I used WebSockets a lot</span>.<span class="no-print"> <br>The rest was back-office work I can only describe over a call.</span></li>
                                 <li>I moved development and deploys onto Nix and Docker together, so every host built the same environment. <br><strong>Rolling back became a git revert</strong> instead of a rebuild by hand.</li>
                             </ul>
                         </div>
@@ -199,10 +201,9 @@
                         <div class="job-body">
                             <p class="muted">Fanava is an ISP and hosting company. <br>About three months on the software migration, then six as their software consultant. <br>What I did there went live and <strong>is still running today</strong>.</p>
                         <ul>
-                            <li>I worked on <strong>breaking a monolith into microservices</strong>, mainly with a Dockerized FastAPI service on Uvicorn, with Pydantic, SQLModel and Kafka, that routes messages to where they belong. <br>We load-tested it properly at <strong>100k messages a second</strong>, and I worked on scaling it with Docker Compose.</li>
+                            <li>I worked on <strong>breaking a monolith into microservices</strong>, mainly with a Dockerized FastAPI service on Uvicorn, with Pydantic, SQLModel and Kafka, that routes messages to where they belong. <br>We <span class="nowrap">load-tested</span> it at <strong>100k messages a second</strong>, and I worked on scaling it with Docker Compose.</li>
                             <li>We <strong>replaced an old in-house ticketing system</strong> with Bahar Samane. <br>I researched what they had, what they needed, which features were new and what to expect.</li>
-                            <li>I planned the switch, wrote the integrations and trained the staff on the new system.</li>
-                            <li>It cost <strong>one hour of downtime</strong>, at midnight. <br><span class="no-print">Hardly anyone felt it, which is the best review a migration gets.</span></li>
+                            <li>I planned the switch, wrote the integrations and trained the staff on the new system. <br>It cost <strong>one hour of downtime</strong>, at midnight. <br><span class="no-print">Hardly anyone felt it, which is the best review a migration gets.</span></li>
                             <li>I also maintained their <strong>very large legacy SQL Server databases</strong>, the ones behind all their systems, CRM and ticketing included.</li>
                         </ul>
                         </div>
@@ -229,9 +230,9 @@
                         <div class="job-body">
                             <ul>
                                 <li class="no-print">I built Jaan Jibi / Can Cepper, an <strong>online multiplayer word-quiz game</strong>, in Unity, in Persian and Turkish.</li>
-                                <li>When the backend engineer left, I <strong>took over the live Django game backend</strong>: real-time multiplayer, tournaments and localization on both client and server. <br>It ran Django REST Framework, Channels, Celery, Redis, PostgreSQL and MySQL behind Gunicorn.<span class="no-print"> <br>Inheriting a system you didn't design is humbling, and I recommend it once.</span></li>
+                                <li>When the backend engineer left, I <strong>took over the live Django game backend</strong>: real-time multiplayer, tournaments and localization on both client and server. <br>It ran Django REST Framework, Channels, Celery, Redis and MySQL behind Gunicorn.<span class="no-print"> <br>Inheriting a system you didn't design is humbling, and I recommend it once.</span></li>
                                 <li>I used <strong>RabbitMQ</strong> for Jaan Jibi's message queue, through pika.</li>
-                                <li>I argued that <strong>.NET fit an unannounced game better than Django</strong>, because the Unity work was already C#. <br>Then I built that backend, on .NET Core with Entity Framework.</li>
+                                <li>I also built the backend for an unannounced game, in C# on .NET Core with Entity Framework, so it shared a language with the Unity client.</li>
                                 <li>I mentored junior developers on the client and the backend.</li>
                             </ul>
                         </div>
@@ -258,7 +259,7 @@
 
                     <div class="project no-print">
                         <span class="project-title">WHMCS Automation Engine <span class="project-link">private · Bertina Hosting · sole author</span></span>
-                        <span class="project-desc">Support agent for Bertina hosting, my design from the first idea. <br>It reads a ticket, pulls the account and writes a Persian draft that a person can send, fix or bin. <br><strong>A person does the sending</strong>, except in a one-department trial where it replies itself and staff read the replies afterwards. <br>FastAPI, Postgres, a PHP WHMCS addon and a Markdown knowledge vault. <br>Private codebase, the details are under experience.</span>
+                        <span class="project-desc">Support agent for Bertina hosting, my design from the first idea. <br>It reads a ticket, pulls the account and writes a Persian draft that a person can send, fix or bin. <br>It is <strong>in production</strong>: it answers one fully integrated department itself, and elsewhere a person does the sending. <br>FastAPI, Postgres, a PHP WHMCS addon and a Markdown knowledge vault. <br>Private codebase, the details are under experience.</span>
                     </div>
 
                     <div class="project">
@@ -402,7 +403,7 @@
         </div>
     </div>
 
-    <script src="app.js?v=23" defer></script>
-    <script src="room.js?v=23" defer></script>
+    <script src="app.js?v=27" defer></script>
+    <script src="room.js?v=27" defer></script>
 </body>
 </html>
