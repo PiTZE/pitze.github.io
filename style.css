@@ -1583,7 +1583,7 @@
         body.room-active .about-langs .lang-wrap { display: inline; }
         body.room-active .about-langs .lang-wrap span:not(:last-child)::after { content: ","; }
 
-        @page { margin: 8mm 11mm; }
+        @page { margin: 7mm 11mm; }
 
         /* The printed CV: black on white, flowing text, no window chrome. A4 is narrow
            enough to match the phone breakpoints, so what those change is set back here. */
@@ -1627,7 +1627,7 @@
                 background: #fff;
             }
             a { color: #000; text-decoration: none; }
-            .content-section { display: block !important; animation: none; margin: 0 0 12px; }
+            .content-section { display: block !important; animation: none; margin: 0 0 9px; }
             .section-kicker { display: none; }
             .print-head {
                 display: block;
@@ -1669,11 +1669,13 @@
             .tags li { display: inline; border: 0; padding: 0; font-size: 1em; }
             .tags li:not(:last-child)::after { content: ","; }
 
-            .job, .project, .edu { border: 0; padding: 0; margin: 0 0 9px; }
+            .job, .project, .edu { border: 0; padding: 0; margin: 0 0 6px; }
             .job summary { display: block; padding: 0; break-inside: avoid; break-after: avoid; }
             .job summary::after { content: none !important; }
             .job-org { display: block; }
             .job-body { padding: 2px 0 0; border: 0; }
+            /* A short job moves to the next page whole. The first one is too long for that. */
+            details.job ~ details.job { break-inside: avoid; }
             .job-body ul { margin: 2px 0 0; }
             .job-body ul { list-style: disc; padding-left: 1.3em; }
             .job-body li { margin-bottom: 3px; padding-left: 0; break-inside: avoid; }
