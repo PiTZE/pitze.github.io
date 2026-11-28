@@ -1287,8 +1287,9 @@
             cursor: pointer;
         }
 
-        /* Paper only: contact details sit under the name, and the contact section is left out. */
-        .print-contact, .print-head {
+        /* Paper only: contact details under the name (the contact section is left out), a work
+           summary instead of the personal paragraphs, and one line per project. */
+        .print-contact, .print-head, .print-summary, .project-short {
             display: none;
         }
 
@@ -1648,6 +1649,9 @@
             .role-sub { display: inline; }
             .role-sub::before { content: ", "; }
             .print-contact { display: block; margin: 2px 0 8px; font-size: 0.92rem; }
+            .print-summary { display: block; margin: 0 0 5px; }
+            #about .lede, #about .copy, .project-desc { display: none !important; }
+            .project-short { display: block; }
             .lede, .copy, .muted, .job-body li, .project-desc, .gap-note { max-width: none !important; }
             .lede, .copy, .muted { margin: 0 0 5px; }
             .about-langs { display: block; }
