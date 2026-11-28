@@ -1676,9 +1676,10 @@
             /* A short job moves to the next page whole. The first one is too long for that. */
             details.job ~ details.job { break-inside: avoid; }
             .job-body ul { margin: 2px 0 0; }
-            .job-body ul { list-style: disc; padding-left: 1.3em; }
-            .job-body li { margin-bottom: 3px; padding-left: 0; break-inside: avoid; }
-            .job-body li::before { content: none; }
+            /* A typed bullet, not a list marker: markers are missing from the PDF's text. */
+            .job-body ul { list-style: none; padding-left: 0; }
+            .job-body li { margin-bottom: 3px; padding-left: 1.3em; text-indent: -1.3em; break-inside: avoid; }
+            .job-body li::before { content: "\2022\00a0\00a0"; position: static; color: #000; }
             .gap-note { border: 0; padding: 0; margin: 0 0 9px; font-style: italic; }
             .project, .edu { break-inside: avoid; }
             /* On one line with a separator, so name and details do not run together as text. */
