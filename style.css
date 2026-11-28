@@ -1288,7 +1288,7 @@
         }
 
         /* Paper only: contact details sit under the name, and the contact section is left out. */
-        .print-contact {
+        .print-contact, .print-head {
             display: none;
         }
 
@@ -1582,7 +1582,7 @@
         body.room-active .about-langs .lang-wrap { display: inline; }
         body.room-active .about-langs .lang-wrap span:not(:last-child)::after { content: ","; }
 
-        @page { margin: 12mm 14mm; }
+        @page { margin: 8mm 11mm; }
 
         /* The printed CV: black on white, flowing text, no window chrome. A4 is narrow
            enough to match the phone breakpoints, so what those change is set back here. */
@@ -1597,17 +1597,17 @@
                 --border-faint: #bbb;
                 --fill: transparent;
             }
-            .sidebar, .mobile-bar, .skip-link, .social-links, .term-bar, .header-cube, .theme-toggle, #room-layer, #room-rotate, .room-enter-wrap, .section-kicker::after, #about .section-kicker, #contact {
+            .sidebar, .mobile-bar, .skip-link, .social-links, .term-bar, .header-cube, .theme-toggle, #room-layer, #room-rotate, .room-enter-wrap, .section-kicker::after, #contact, .no-print {
                 display: none !important;
             }
-            html { font-size: 9.5pt; }
+            html { font-size: 9pt; }
             html, body {
                 background: #fff;
                 color: #000;
                 overflow: visible;
                 height: auto;
-                font-size: 9.5pt;
-                line-height: 1.4;
+                font-size: 9pt;
+                line-height: 1.34;
             }
             /* !important: a dragged or zoomed window carries its own position and size. */
             .app, .terminal, .term-body {
@@ -1627,14 +1627,21 @@
             }
             a { color: #000; text-decoration: none; }
             .content-section { display: block !important; animation: none; margin: 0 0 12px; }
-            .section-kicker {
+            .section-kicker { display: none; }
+            .print-head {
+                display: block;
                 margin: 0 0 6px;
                 font-size: 1rem;
-                font-weight: 700;
-                color: #000;
+                text-transform: uppercase;
+                letter-spacing: 0.08em;
                 border-bottom: 1px solid #999;
                 break-after: avoid;
             }
+            /* Positioned boxes are written to the PDF last, which cuts job bullets loose from
+               their jobs for anything that reads the text (parsers, screening models). */
+            .term-body * { position: static !important; }
+            /* Paper reads as paragraphs; one sentence per line is for the screen. */
+            .term-body br { display: none; }
 
             .name { margin: 0; font-size: 1.7rem; }
             .role { display: block; margin: 0; }
@@ -1648,11 +1655,13 @@
             .about-langs .lang-wrap { display: inline; }
             .about-langs .lang-wrap span:not(:last-child)::after { content: ","; }
 
-            /* Skills read as one line per group, not as boxes. */
+            /* Skills read as one line per group, in text order: a two-column grid is read column by
+               column, which cuts each group's name loose from its skills. */
             .skill-grid { display: block; }
-            .skill-group { display: grid; grid-template-columns: 13em 1fr; break-inside: avoid; }
-            .skill-group h3 { margin: 0; padding: 0; border: 0; font-size: 0.9rem; }
-            .tags { display: block; }
+            .skill-group { display: block; break-inside: avoid; }
+            .skill-group h3 { display: inline; margin: 0; padding: 0; border: 0; font-size: 0.9rem; }
+            .skill-group h3::after { content: ": "; }
+            .tags { display: inline; }
             .tags li { display: inline; border: 0; padding: 0; font-size: 1em; }
             .tags li:not(:last-child)::after { content: ","; }
 
@@ -1662,11 +1671,17 @@
             .job-org { display: block; }
             .job-body { padding: 2px 0 0; border: 0; }
             .job-body ul { margin: 2px 0 0; }
-            .job-body li { margin-bottom: 3px; break-inside: avoid; }
+            .job-body ul { list-style: disc; padding-left: 1.3em; }
+            .job-body li { margin-bottom: 3px; padding-left: 0; break-inside: avoid; }
+            .job-body li::before { content: none; }
             .gap-note { border: 0; padding: 0; margin: 0 0 9px; font-style: italic; }
             .project, .edu { break-inside: avoid; }
-            .project-title { margin: 0; flex-direction: row; justify-content: space-between; align-items: baseline; }
-            .edu h3 { margin: 0; font-size: 1em; }
-            .edu-meta { flex-direction: row; flex-wrap: wrap; gap: 0 6px; margin: 0; }
+            /* On one line with a separator, so name and details do not run together as text. */
+            .project-title { display: block; margin: 0; }
+            .project-link::before { content: "\00b7  "; }
+            .edu { margin: 0 0 3px; }
+            .edu h3 { display: inline; margin: 0; font-size: 1em; }
+            .edu h3::after { content: " \00b7  "; }
+            .edu-meta { display: inline; margin: 0; }
             .edu-meta span:not(:last-child)::after { content: " ·"; }
         }
